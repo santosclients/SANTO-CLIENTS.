@@ -1,0 +1,45 @@
+
+name: Build SANTO CLIENTS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Descargar archivos
+        uses: actions/checkout@v4
+
+      - name: Configurar Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.0'
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Compilar IPA
+        run: |
+          if [ -f build.sh ]; then
+            ./build.sh
+          elif [ -f SANTO-CLIENTS/build.sh ]; then
+            cd SANTO-CLIENTS
+            ./build.sh
+          else
+            echo "No se encontró build.sh"
+            exit 1
+          fi
+
+      - name: Guardar IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: SANTO-CLIENTS-IPA
+          path: '**/WQFiles.ipa'
+          if-no-files-found: error
