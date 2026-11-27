@@ -1,0 +1,12 @@
+SANTO CLIENTS — customization notes
+
+This is a customized source tree based on the supplied Filza-Dariel / DM FILES project.
+Changes in this first pass:
+- iOS display name and bundle display name set to SANTO CLIENTS.
+- App icon image assets replaced with the logo supplied by the user.
+- Localized app-title value updated where the original title key existed.
+
+Compatibility decisions:
+- Bundle identifier cz.kolbi.wqfiles and the original App Group entitlements are intentionally retained; changing them without provisioning changes can break the app's shared-container functionality.
+- Original source, credits, and GPL-3.0-or-later license are retained. This is a modified GPL-covered source distribution; preserve the license and provide corresponding source when distributing binaries as required by the license.
+- This archive is source only, not a compiled or signed IPA. The supplied build.sh requires macOS, Xcode command-line tools, and the iOS SDK.
